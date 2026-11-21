@@ -4,7 +4,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 set "work=%TEMP%\xcpc-%RANDOM%-%RANDOM%"
 md "%work%" || exit /b 2
 set "result=2"
-g++ -x c++ -std=c++23 -O2 -DLOCAL "%~f1" -o "%work%\sol.exe" || goto cleanup
+g++ -x c++ -std=c++23 -O2 -DLOCAL "%~f1.cpp" -o "%work%\sol.exe" || goto cleanup
 "%work%\sol.exe" < "%~2.in" > "%work%\actual" || goto cleanup
 
 echo === Expected output ===

@@ -1,5 +1,5 @@
 template<class T>
-constexpr T power(T a, u64 b, T res = 1) {
+constexpr T power(T a, ull b, T res = 1) {
     for (; b != 0; b /= 2, a *= a) {
         if (b & 1) {
             res *= a;
@@ -8,43 +8,43 @@ constexpr T power(T a, u64 b, T res = 1) {
     return res;
 }
 
-template<u32 P>
-constexpr u32 mulMod(u32 a, u32 b) {
-    return u64(a) * b % P;
+template<uint P>
+constexpr uint mulMod(uint a, uint b) {
+    return ull(a) * b % P;
 }
 
-template<u64 P>
-constexpr u64 mulMod(u64 a, u64 b) {
-    u64 res = a * b - u64(1.L * a * b / P - 0.5L) * P;
+template<ull P>
+constexpr ull mulMod(ull a, ull b) {
+    ull res = a * b - ull(1.L * a * b / P - 0.5L) * P;
     res %= P;
     return res;
 }
 
 template<typename U, U P>
-constexpr U rawPower(U base, u64 exp) {
+constexpr U rawPower(U base, ull exp) {
     U res = 1;
     base %= P;
     while (exp > 0) {
         if (exp % 2 == 1) {
-            if constexpr (sizeof(U) == 4) res = mulMod<u32(P)>(res, base);
-            else res = mulMod<u64(P)>(res, base);
+            if constexpr (sizeof(U) == 4) res = mulMod<uint(P)>(res, base);
+            else res = mulMod<ull(P)>(res, base);
         }
         
-        if constexpr (sizeof(U) == 4) base = mulMod<u32(P)>(base, base);
-        else base = mulMod<u64(P)>(base, base);
+        if constexpr (sizeof(U) == 4) base = mulMod<uint(P)>(base, base);
+        else base = mulMod<ull(P)>(base, base);
         
         exp /= 2;
     }
     return res;
 }
 
-template<std::unsigned_integral U, U P>
+template<unsigned_integral U, U P>
 struct ModIntBase {
 public:
     constexpr ModIntBase() : x(1), zeros(1) {}
     template<typename T>
     constexpr ModIntBase(T x_) {
-        using S = std::make_signed_t<U>;
+        using S = make_signed_t<U>;
         S v = x_ % S(P);
         if (v < 0) v += P;
         
@@ -110,13 +110,13 @@ public:
     friend constexpr ModIntBase operator/(ModIntBase lhs, const ModIntBase &rhs) { lhs /= rhs; return lhs; }
     friend constexpr ModIntBase operator+(ModIntBase lhs, const ModIntBase &rhs) { lhs += rhs; return lhs; }
     friend constexpr ModIntBase operator-(ModIntBase lhs, const ModIntBase &rhs) { lhs -= rhs; return lhs; }
-    friend constexpr std::istream &operator>>(std::istream &is, ModIntBase &a) {
+    friend constexpr istream &operator>>(istream &is, ModIntBase &a) {
         ll i;
         is >> i;
         a = i;
         return is;
     }
-    friend constexpr std::ostream &operator<<(std::ostream &os, const ModIntBase &a) {
+    friend constexpr ostream &operator<<(ostream &os, const ModIntBase &a) {
         return os << a.val();
     }
     friend constexpr bool operator==(const ModIntBase &lhs, const ModIntBase &rhs) {
@@ -128,10 +128,10 @@ private:
     int zeros;
 };
 
-template<u32 P>
-using ModInt = ModIntBase<u32, P>;
-template<u64 P>
-using ModInt64 = ModIntBase<u64, P>;
+template<uint P>
+using ModInt = ModIntBase<uint, P>;
+template<ull P>
+using ModInt64 = ModIntBase<ull, P>;
 
 constexpr int mod1 = 1000000007, mod2 = 998244353;
 using Z = ModInt<mod1>;

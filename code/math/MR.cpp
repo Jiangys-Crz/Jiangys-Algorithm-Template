@@ -1,5 +1,5 @@
 ll mul(ll a, ll b, ll m) {
-    return static_cast<__int128>(a) * b % m;
+    return static_cast<lll>(a) * b % m;
 }
 ll power(ll a, ll b, ll m) {
     ll res = 1 % m;

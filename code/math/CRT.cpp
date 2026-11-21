@@ -1,4 +1,4 @@
-ll CRT(int k, std::vector<ll>&r, std::vector<ll>&c) {
+ll CRT(int k, vector<ll>&r, vector<ll>&c) {
     ll n = 1, ans = 0;
     for (int i = 1; i <= k; i++) n = n * c[i];
     for (int i = 1; i <= k; i++) {

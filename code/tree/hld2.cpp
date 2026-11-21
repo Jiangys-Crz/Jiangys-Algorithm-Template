@@ -1,12 +1,12 @@
 template<class T>
 struct HLD {
     int n;
-    std::vector<std::vector<int>> adj; // 图
-    std::vector<int> siz, dep; // 大小、节点深度
-    std::vector<int> fa; // 父节点数组
-    std::vector<std::array<int, 17>> f; //倍增数组
-    std::vector<ll> dp; //换根dp数组，当前点到其他每个点的距离和
-    std::vector<T> w; // 点权数组
+    vector<vector<int>> adj; // 图
+    vector<int> siz, dep; // 大小、节点深度
+    vector<int> fa; // 父节点数组
+    vector<array<int, 17>> f; //倍增数组
+    vector<ll> dp; //换根dp数组，当前点到其他每个点的距离和
+    vector<T> w; // 点权数组
 
     HLD(int n_) {
         n = n_;
@@ -18,11 +18,11 @@ struct HLD {
         dp.resize(n + 1);
     }
     
-    HLD(std::vector<T> &w): HLD(int(w.size())) {
+    HLD(vector<T> &w): HLD(int(w.size())) {
         init(w);
     }
 
-    void init(std::vector<T> &w) {
+    void init(vector<T> &w) {
         this->w = w;
     }
 
@@ -31,7 +31,7 @@ struct HLD {
         adj[v].push_back(u);
     }
 
-    std::function<void(int)> dfs1 = [&](int cur) -> void {
+    function<void(int)> dfs1 = [&](int cur) -> void {
         dp[1] += dep[fa[cur]];
         dep[cur] = dep[fa[cur]] + 1;
         siz[cur] = 1;
@@ -48,7 +48,7 @@ struct HLD {
             siz[cur] += siz[v];
         }
     };
-    std::function<void(int)> dfs2 = [&](int cur) -> void {
+    function<void(int)> dfs2 = [&](int cur) -> void {
         for (auto v : adj[cur]) {
             if (v == fa[cur]) {
                 continue;
@@ -58,9 +58,9 @@ struct HLD {
         }
     };
 
-    std::function<int(int, int)> lca = [&](int x, int y) -> int {
+    function<int(int, int)> lca = [&](int x, int y) -> int {
         if (dep[x] < dep[y]) {
-            std::swap(x, y);
+            swap(x, y);
         }
         for (int j = 16; j >= 0; j--) {
             if (dep[f[x][j]] >= dep[y]) {

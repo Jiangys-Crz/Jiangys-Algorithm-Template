@@ -1,17 +1,17 @@
 // Trie+Kmp，多模式串匹配
 struct ACAutomaton {
     static constexpr int N = 1E6 + 10;
-    std::vector<int> fail, cnt;
-    std::vector<std::vector<int>> ch;
+    vector<int> fail, cnt;
+    vector<vector<int>> ch;
     int cntNodes;
 
     ACAutomaton() {
-        ch.resize(N, std::vector<int>(26));
+        ch.resize(N, vector<int>(26));
         fail.resize(N);
         cnt.resize(N);
         cntNodes = 0;
     }
-    void insert(std::string &s) {
+    void insert(string &s) {
         int u = 0;
         for (auto c : s) {
             int &v = ch[u][c - 'a'];
@@ -21,7 +21,7 @@ struct ACAutomaton {
         cnt[u]++;
     }
     void build() {
-        std::queue<int> q;
+        queue<int> q;
         for (int i = 0; i < 26; i++) {
             if (ch[0][i]) {
                 q.push(ch[0][i]);
@@ -41,7 +41,7 @@ struct ACAutomaton {
             }
         }
     }
-    ll query(std::string &t) {
+    ll query(string &t) {
         ll ans = 0;
         int u = 0;
         for (auto c : t) {

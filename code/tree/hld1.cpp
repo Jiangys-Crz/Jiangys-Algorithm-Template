@@ -1,9 +1,9 @@
 template<class T>
 struct HLD {
 	int n;
-	std::vector<std::vector<int>> adj;
-	std::vector<int> siz, dep; 
-	std::vector<int> top, son, fa, dfn, id;
+	vector<vector<int>> adj;
+	vector<int> siz, dep;
+	vector<int> top, son, fa, dfn, id;
 	int cnt;
 
 	HLD(int n_) {
@@ -23,7 +23,7 @@ struct HLD {
 		adj[u].push_back(v);
 		adj[v].push_back(u);
 	}
-	std::function<void(int)> dfs1 = [&](int x) -> void {
+	function<void(int)> dfs1 = [&](int x) -> void {
 		siz[x] = 1;
 		dep[x] = dep[fa[x]] + 1;
 		for (auto y : adj[x]) {
@@ -36,7 +36,7 @@ struct HLD {
 			}
 		}
 	};
-	std::function<void(int,int)> dfs2 = [&](int x, int t) -> void {
+	function<void(int,int)> dfs2 = [&](int x, int t) -> void {
 		top[x] = t;
 		dfn[x] = ++ cnt;
 		id[cnt] = x;
@@ -73,13 +73,13 @@ struct HLD {
 	void modify_path(int u, int v, int k, auto& seg) {
 		while (top[u] != top[v]) {
 			if (dep[top[u]] < dep[top[v]]) {
-				std::swap(u, v);
+				swap(u, v);
 			};
 			seg.modify(dfn[top[u]], dfn[u], Tag {k});
 			u = fa[top[u]];
 		}
 		if (dep[u] < dep[v]) {
-			std::swap(u, v);
+			swap(u, v);
 		}
 		seg.modify(dfn[v], dfn[u], Tag {k});
 	}
@@ -88,13 +88,13 @@ struct HLD {
 		T ans = 0;
 		while (top[u] != top[v]) {
 			if (dep[top[u]] < dep[top[v]]) {
-				std::swap(u, v);
+				swap(u, v);
 			}
 			ans += seg.query(dfn[top[u]], dfn[u]).sum;
 			u = fa[top[u]];
 		}
 		if (dep[u] < dep[v]) {
-			std::swap(u, v);
+			swap(u, v);
 		}
 		ans += seg.query(dfn[v], dfn[u]).sum;
 		return ans;

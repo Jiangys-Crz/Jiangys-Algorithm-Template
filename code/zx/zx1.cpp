@@ -1,14 +1,14 @@
-std::ostream &operator<<(std::ostream &os, i128 n) {
+ostream &operator<<(ostream &os, lll n) {
     if (n == 0) return os << "0";
     if (n < 0) {
         os << '-';
         n = -n;
     }
-    std::string s;
+    string s;
     while (n > 0) {
         s += '0' + (n % 10);
         n /= 10;
     }
-    std::reverse(s.begin(), s.end());
+    reverse(s.begin(), s.end());
     return os << s;
 }

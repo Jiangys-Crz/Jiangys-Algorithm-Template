@@ -1,8 +1,8 @@
 // 最小矩形覆盖 传入凸包的下标和点，返回矩形的面积和四个顶点坐标
 template<class T>
-std::pair<double, std::vector<Point<T>>> MinimumRectangularCover(std::vector<int>& ids, std::vector<Point<T>>& q) {
+pair<double, vector<Point<T>>> MinimumRectangularCover(vector<int>& ids, vector<Point<T>>& q) {
 	double area = INF;
-	std::vector<Point<T>> ans(4);
+	vector<Point<T>> ans(4);
 	int n = ids.size() - 1;
 	for (int i = 0, a = 2, b = 1, c = 2; i < n; i++) {
 		auto d = q[ids[i]], e = q[ids[(i + 1) % n]];

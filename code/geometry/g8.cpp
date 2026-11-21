@@ -1,7 +1,7 @@
 // 求半平面交，返回点对
 template<class T>
-std::vector<Point<T>> hp(std::vector<Line<T>> lines) {
-    std::sort(lines.begin(), lines.end(), [&](auto l1, auto l2) {
+vector<Point<T>> hp(vector<Line<T>> lines) {
+    sort(lines.begin(), lines.end(), [&](auto l1, auto l2) {
         auto d1 = l1.b - l1.a;
         auto d2 = l2.b - l2.a;
         
@@ -12,8 +12,8 @@ std::vector<Point<T>> hp(std::vector<Line<T>> lines) {
         return cross(d1, d2) > 0;
     });
     
-    std::deque<Line<T>> ls;
-    std::deque<Point<T>> ps;
+    deque<Line<T>> ls;
+    deque<Point<T>> ps;
     for (auto l : lines) {
         if (ls.empty()) {
             ls.push_back(l);
@@ -55,5 +55,5 @@ std::vector<Point<T>> hp(std::vector<Line<T>> lines) {
     }
     ps.push_back(lineIntersection(ls[0], ls.back()));
     
-    return std::vector(ps.begin(), ps.end());
+    return vector(ps.begin(), ps.end());
 }

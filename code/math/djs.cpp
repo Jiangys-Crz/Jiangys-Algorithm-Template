@@ -1,8 +1,8 @@
 constexpr int N = 1E7;
 
-std::vector<ll> primes, mu, phi;
-std::vector<bool> st;
-std::map<ll, ll> mp_mu, mp_phi;
+vector<ll> primes, mu, phi;
+vector<bool> st;
+map<ll, ll> mp_mu, mp_phi;
 
 void init(int n) {
 	primes.clear();

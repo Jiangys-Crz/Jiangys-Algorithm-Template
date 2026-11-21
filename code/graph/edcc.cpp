@@ -1,8 +1,8 @@
 struct EDCC {
     int n;
-    std::vector<std::vector<int>> adj;
-    std::vector<int> stk;
-    std::vector<int> dfn, low, bel;
+    vector<vector<int>> adj;
+    vector<int> stk;
+    vector<int> dfn, low, bel;
     int cur, cnt;
     
     EDCC() {}
@@ -35,9 +35,9 @@ struct EDCC {
             }
             if (dfn[y] == -1) {
                 dfs(y, x);
-                low[x] = std::min(low[x], low[y]);
+                low[x] = min(low[x], low[y]);
             } else if (bel[y] == -1) {
-                low[x] = std::min(low[x], dfn[y]);
+                low[x] = min(low[x], dfn[y]);
             }
         }
         
@@ -52,16 +52,16 @@ struct EDCC {
         }
     }
     
-    std::vector<int> work() {
+    vector<int> work() {
         dfs(0, -1);
         return bel;
     }
     
     struct Graph {
         int n; // 缩点后的图的点数
-        std::vector<std::pair<int, int>> edges; // 割边
-        std::vector<int> siz; // 联通块中点数
-        std::vector<int> cnte;
+        vector<pair<int, int>> edges; // 割边
+        vector<int> siz; // 联通块中点数
+        vector<int> cnte;
     };
     Graph compress() {
         Graph g;

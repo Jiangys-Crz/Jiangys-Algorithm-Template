@@ -47,10 +47,10 @@ struct Point {
     friend bool operator==(Point a, Point b) {
         return a.x == b.x && a.y == b.y;
     }
-    friend std::istream &operator>>(std::istream &is, Point &p) {
+    friend istream &operator>>(istream &is, Point &p) {
         return is >> p.x >> p.y;
     }
-    friend std::ostream &operator<<(std::ostream &os, Point p) {
+    friend ostream &operator<<(ostream &os, Point p) {
         return os << "(" << p.x << ", " << p.y << ")";
     }
 };
@@ -88,7 +88,7 @@ T cross(Point<T> a, Point<T> b, Point<T> c) {
 
 template<class T>
 double dis(Point<T> a, Point<T> b) {
-	return std::sqrt(double((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)));
+	return sqrt(double((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)));
 }
 
 template<class T>
@@ -98,11 +98,11 @@ T square(Point<T> p) {
 
 template<class T>
 double length(Point<T> p) {
-    return std::sqrt(double(square(p)));
+    return sqrt(double(square(p)));
 }
 
 long double length(Point<long double> p) {
-    return std::sqrt(square(p));
+    return sqrt(square(p));
 }
 
 template<class T>
@@ -153,7 +153,7 @@ Circle<T> getCircle(Point<T> a, Point<T> b, Point<T> c) {
 
 // 最小圆覆盖
 template<class T>
-Circle<T> MinimumCircleCovering(std::vector<Point<T>>& q) {
+Circle<T> MinimumCircleCovering(vector<Point<T>>& q) {
 	random_shuffle(q.begin(), q.end());
 	int n = q.size();
 	Circle<T> c({q[0], 0});

@@ -1,9 +1,9 @@
 constexpr int P = 998244353;
 using Z = MInt<P>;
  
-std::vector<int> rev;
-std::vector<Z> roots{0, 1};
-void dft(std::vector<Z> &a) {
+vector<int> rev;
+vector<Z> roots{0, 1};
+void dft(vector<Z> &a) {
     int n = a.size();
      
     if (int(rev.size()) != n) {
@@ -16,7 +16,7 @@ void dft(std::vector<Z> &a) {
      
     for (int i = 0; i < n; i++) {
         if (rev[i] < i) {
-            std::swap(a[i], a[rev[i]]);
+            swap(a[i], a[rev[i]]);
         }
     }
     if (int(roots.size()) < n) {
@@ -42,9 +42,9 @@ void dft(std::vector<Z> &a) {
         }
     }
 }
-void idft(std::vector<Z> &a) {
+void idft(vector<Z> &a) {
     int n = a.size();
-    std::reverse(a.begin() + 1, a.end());
+    reverse(a.begin() + 1, a.end());
     dft(a);
     Z inv = (1 - P) / n;
     for (int i = 0; i < n; i++) {
@@ -53,11 +53,11 @@ void idft(std::vector<Z> &a) {
 }
  
 struct Poly {
-    std::vector<Z> a;
+    vector<Z> a;
     Poly() {}
     explicit Poly(int x) : a(x) {}
-    explicit Poly(const std::vector<Z> &_a) : a(_a) {}
-    explicit Poly(const std::initializer_list<Z> &_a) : a(_a) {}
+    explicit Poly(const vector<Z> &_a) : a(_a) {}
+    explicit Poly(const initializer_list<Z> &_a) : a(_a) {}
     int size() const { return a.size();}
     void resize(int n) { a.resize(n);}
     Z operator[](int idx) const {
@@ -76,24 +76,24 @@ struct Poly {
         return Poly(b);
     }
     Poly modxk(int k) const {
-        k = std::min(k, size());
-        return Poly(std::vector<Z>(a.begin(), a.begin() + k));
+        k = min(k, size());
+        return Poly(vector<Z>(a.begin(), a.begin() + k));
     }
     Poly divxk(int k) const {
         if (size() <= k) {
             return Poly();
         }
-        return Poly(std::vector<Z>(a.begin() + k, a.end()));
+        return Poly(vector<Z>(a.begin() + k, a.end()));
     }
     friend Poly operator+(const Poly &a, const Poly &b) {
-        std::vector<Z> res(std::max(a.size(), b.size()));
+        vector<Z> res(max(a.size(), b.size()));
         for (int i = 0; i < int(res.size()); i++) {
             res[i] = a[i] + b[i];
         }
         return Poly(res);
     }
     friend Poly operator-(const Poly &a, const Poly &b) {
-        std::vector<Z> res(std::max(a.size(), b.size()));
+        vector<Z> res(max(a.size(), b.size()));
         for (int i = 0; i < int(res.size()); i++) {
             res[i] = a[i] - b[i];
         }
@@ -143,14 +143,14 @@ struct Poly {
         if (a.empty()) {
             return Poly();
         }
-        std::vector<Z> res(size() - 1);
+        vector<Z> res(size() - 1);
         for (int i = 0; i < size() - 1; ++i) {
             res[i] = (i + 1) * a[i + 1];
         }
         return Poly(res);
     }
     Poly integr() const {
-        std::vector<Z> res(size() + 1);
+        vector<Z> res(size() + 1);
         for (int i = 0; i < size(); ++i) {
             res[i + 1] = a[i] / (i + 1);
         }
@@ -185,7 +185,7 @@ struct Poly {
             i++;
         }
         if (i == size() || 1LL * i * k >= m) {
-            return Poly(std::vector<Z>(m));
+            return Poly(vector<Z>(m));
         }
         Z v = a[i];
         auto f = divxk(i) * v.inv();
@@ -206,19 +206,19 @@ struct Poly {
             return Poly();
         }
         int n = b.size();
-        std::reverse(b.a.begin(), b.a.end());
+        reverse(b.a.begin(), b.a.end());
         return ((*this) * b).divxk(n - 1);
     }
     //多点求值，https://jkloverdcoi.github.io/2020/08/04/转置原理及其应用/
-    std::vector<Z> eval(std::vector<Z> x) const {
+    vector<Z> eval(vector<Z> x) const {
         if (size() == 0) {
-            return std::vector<Z>(x.size(), 0);
+            return vector<Z>(x.size(), 0);
         }
-        const int n = std::max(int(x.size()), size());
-        std::vector<Poly> q(4 * n);
-        std::vector<Z> ans(x.size());
+        const int n = max(int(x.size()), size());
+        vector<Poly> q(4 * n);
+        vector<Z> ans(x.size());
         x.resize(n);
-        std::function<void(int, int, int)> build = [&](int p, int l, int r) {
+        function<void(int, int, int)> build = [&](int p, int l, int r) {
             if (r - l == 1) {
                 q[p] = Poly{1, -x[l]};
             } else {
@@ -229,7 +229,7 @@ struct Poly {
             }
         };
         build(1, 0, n);
-        std::function<void(int, int, int, const Poly &)> work = [&](int p, int l, int r, const Poly &num) {
+        function<void(int, int, int, const Poly &)> work = [&](int p, int l, int r, const Poly &num) {
             if (r - l == 1) {
                 if (l < int(ans.size())) {
                     ans[l] = num[0];

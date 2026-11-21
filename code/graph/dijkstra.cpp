@@ -1,6 +1,6 @@
-std::vector<ll> dijkstra(int n, std::vector<std::vector<pair<int, int>>> &g, int s) {
-    std::vector<ll> dist(n + 1, inf);
-    std::priority_queue<std::pair<ll, int>, std::vector<std::pair<ll, int>>, greater<>> pq;
+vector<ll> dijkstra(int n, vector<vector<pair<int, int>>> &g, int s) {
+    vector<ll> dist(n + 1, inf);
+    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
 
     dist[s] = 0;
     pq.push({0, s});

@@ -1,7 +1,7 @@
 constexpr int N = 1E6;
 
-std::vector<ll> sd, primes, num;
-std::vector<bool> st;
+vector<ll> sd, primes, num;
+vector<bool> st;
 
 void init(int n) {
     sd.resize(n + 1);

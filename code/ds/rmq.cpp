@@ -1,12 +1,12 @@
 template<class T, typename F>
 struct RMQ {
 	const int n, k;
-	std::vector<std::vector<T>> f;
-	RMQ(int _) : n(_), k(std::log2(_)) {
-		f.resize(k + 1, std::vector<T>(n + 1));
+	vector<vector<T>> f;
+	RMQ(int _) : n(_), k(log2(_)) {
+		f.resize(k + 1, vector<T>(n + 1));
 	}
 
-	RMQ(std::vector<F> in) : RMQ(int(in.size())) {
+	RMQ(vector<F> in) : RMQ(int(in.size())) {
 		for (int i = 1; i < n; i++) {
 			f[0][i].apply(in[i]);
 		}
@@ -20,9 +20,9 @@ struct RMQ {
 
 	T query(int l, int r) {
 		if (l > r) {
-			std::swap(l, r);
+			swap(l, r);
 		}
-		int k = std::log2(r - l + 1);
+		int k = log2(r - l + 1);
 		return f[k][l] + f[k][r - (1 << k) + 1];
 	}
 };
@@ -36,7 +36,7 @@ struct Info {
 
 Info operator+ (const Info &a, const Info &b) {
 	Info res;
-	res.max = std::max(a.max, b.max);
-	res.min = std::min(a.min, b.min);
+	res.max = max(a.max, b.max);
+	res.min = min(a.min, b.min);
 	return res;
 }

@@ -1,6 +1,6 @@
-const u64 mask = std::mt19937_64(time(nullptr))();
+const ull mask = mt19937_64(time(nullptr))();
 
-u64 shift(u64 x) {
+ull shift(ull x) {
 	x ^= mask;
   	x ^= x << 13;
   	x ^= x >> 7;
@@ -11,8 +11,8 @@ u64 shift(u64 x) {
 
 struct HashTree {
 	int n;
-	std::vector<std::vector<int>> e;
-	std::vector<u64> f;
+	vector<vector<int>> e;
+	vector<ull> f;
 
 	HashTree() {}
 	HashTree(int n) {
@@ -40,7 +40,7 @@ struct HashTree {
 		}
 	}
 
-	u64 getHash(int root = 1) {
+	ull getHash(int root = 1) {
 		dfs(root, 0);
 		return f[root];
 	}

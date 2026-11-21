@@ -8,7 +8,7 @@ struct Kruskal {
 		}
 	};
 
-	std::vector<Edges> edges;
+	vector<Edges> edges;
 
 	Kruskal() {}
 	Kruskal(int n, int m): n(n), m(m) {}

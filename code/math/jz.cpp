@@ -1,9 +1,9 @@
 template<class T>
 struct Matrix {
-	std::vector<std::vector<T>> matrix;
+	vector<vector<T>> matrix;
 	int n;
 	Matrix(int _n): n(_n) {
-		matrix.assign(n, std::vector<T>(n, 0));
+		matrix.assign(n, vector<T>(n, 0));
 	}
 	static Matrix getIdentity(int n) {
 		Matrix res(n);

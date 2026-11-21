@@ -1,10 +1,11 @@
 // https://www.luogu.com.cn/problem/P4724 - 三维凸包表面积
 #include <bits/stdc++.h>
 
-using u32 = unsigned;
+using uint = unsigned int;
 using ll = long long;
-using u64 = unsigned long long;
-using i128 = __int128;
+using ull = unsigned long long;
+using lll = __int128;
+using ulll = unsigned __int128;
 
 constexpr double eps = 1e-10;
 constexpr int N = 4010;
@@ -59,10 +60,10 @@ struct Point {
     friend bool operator==(Point a, Point b) {
         return a.x == b.x && a.y == b.y && a.z == b.z;
     }
-    friend std::istream &operator>>(std::istream &is, Point &p) {
+    friend istream &operator>>(istream &is, Point &p) {
         return is >> p.x >> p.y >> p.z;
     }
-    friend std::ostream &operator<<(std::ostream &os, Point p) {
+    friend ostream &operator<<(ostream &os, Point p) {
         return os << "(" << p.x << ", " << p.y << ", " << p.z << ")";
     }
 	// 随机扰动
@@ -85,7 +86,7 @@ double square(Point p) {
 }
 
 double length(Point p) {
-    return std::sqrt(double(square(p)));
+    return sqrt(double(square(p)));
 }
 
 // 面
@@ -130,14 +131,14 @@ void getConvex3d() {
 }
 
 int main() {
-	std::ios::sync_with_stdio(false);
-	std::cin.tie(nullptr);
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
 
-	std::cout << std::fixed << std::setprecision(6);
+	cout << fixed << setprecision(6);
 
-	std::cin >> n;
+	cin >> n;
 	for (int i = 0; i < n; i++) {
-		std::cin >> q[i];
+		cin >> q[i];
 		q[i].shake();
 	}
 
@@ -148,7 +149,7 @@ int main() {
 	for (int i = 0; i < m; i++) {
 		ans += plane[i].area();
 	}
-	std::cout << ans << '\n';
+	cout << ans << '\n';
 
 	return 0;
 }

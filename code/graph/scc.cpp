@@ -1,8 +1,8 @@
 struct SCC {
     int n;
-    std::vector<std::vector<int>> adj;
-    std::vector<int> stk;
-    std::vector<int> dfn, low, bel;
+    vector<vector<int>> adj;
+    vector<int> stk;
+    vector<int> dfn, low, bel;
     int cur, cnt;
     
     SCC() {}
@@ -31,9 +31,9 @@ struct SCC {
         for (auto y : adj[x]) {
             if (dfn[y] == -1) {
                 dfs(y);
-                low[x] = std::min(low[x], low[y]);
+                low[x] = min(low[x], low[y]);
             } else if (bel[y] == -1) {
-                low[x] = std::min(low[x], dfn[y]);
+                low[x] = min(low[x], dfn[y]);
             }
         }
         
@@ -48,7 +48,7 @@ struct SCC {
         }
     }
     
-    std::vector<int> work() {
+    vector<int> work() {
         for (int i = 0; i < n; i++) {
             if (dfn[i] == -1) {
                 dfs(i);

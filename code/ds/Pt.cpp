@@ -1,8 +1,8 @@
 template<class Info>
 struct PresidentTree {
 	int idx = 0, n;
-	std::vector<int> root;
-	std::vector<Info> tr;
+	vector<int> root;
+	vector<Info> tr;
 
 	PresidentTree() {}
 	PresidentTree(int _, int m) : n(m), root(_ + 1), tr(_ << 5) {}

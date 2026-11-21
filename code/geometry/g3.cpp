@@ -1,6 +1,6 @@
 // 返回构成凸包的点的下标，注意这里的点返回了两次 0 点
 template<class T>
-std::vector<int> getConvex(std::vector<Point<T>> &a) {
+vector<int> getConvex(vector<Point<T>> &a) {
 	int n = a.size();
 	sort(a.begin(), a.end(),[&](auto p1, auto p2){
 			if (p1.x == p2.x) {
@@ -8,8 +8,8 @@ std::vector<int> getConvex(std::vector<Point<T>> &a) {
 			}
 			return p1.x < p2.x;
 		});
-	std::vector<bool> st(n, false);
-	std::vector<int> stk;
+	vector<bool> st(n, false);
+	vector<int> stk;
 	for (int i = 0; i < n; i++) {
 		while (stk.size() >= 2 && cross(a[stk[stk.size() - 2]], a[stk.back()], a[i]) <= 0) {
 			if (cross(a[stk[stk.size() - 2]], a[stk.back()], a[i]) < 0) {

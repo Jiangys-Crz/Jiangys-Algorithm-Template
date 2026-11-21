@@ -20,7 +20,7 @@
 
 \subsection{128 位整数流输出}
 
-让代码中的 \texttt{i128} 对应有符号 128 位类型后，可用 \texttt{cout << x} 输出十进制值。\texttt{x} 取最小负值时改用第八章的 \texttt{toString(x)}。
+让代码中的 \texttt{lll} 对应有符号 128 位类型后，可用 \texttt{cout << x} 输出十进制值。\texttt{x} 取最小负值时改用第八章的 \texttt{toString(x)}。
 
 \cppfile{code/zx/zx1.cpp}
 
@@ -37,7 +37,7 @@
 
 \begin{lstlisting}[language=bash,numbers=none]
 chmod +x run.sh
-./run.sh a.cpp 1
+./run.sh a 1
 \end{lstlisting}
 
 \cppfile[language=bash,numbers=none]{code/zx/run.sh}
@@ -46,7 +46,7 @@ chmod +x run.sh
 在 PowerShell 或命令提示符中执行。
 
 \begin{lstlisting}[language={},numbers=none]
-.\run.bat a.cpp 1
+.\run.bat a 1
 \end{lstlisting}
 
 \cppfile[language={},numbers=none]{code/zx/run.bat}

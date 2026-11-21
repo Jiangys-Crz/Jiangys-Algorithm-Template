@@ -1,7 +1,7 @@
 struct Basis {
 	int cnt;
 
-	std::vector<ll> b, p;
+	vector<ll> b, p;
 
 	Basis() {
 		b.resize(64);

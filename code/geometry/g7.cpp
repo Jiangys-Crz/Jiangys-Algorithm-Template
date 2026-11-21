@@ -2,7 +2,7 @@
 // id: 返回的凸包点的下标
 // a: 排好序的原始点对
 template<class T>
-double RotatingCalipers(std::vector<int>& id, std::vector<Point<T>>& a) {
+double RotatingCalipers(vector<int>& id, vector<Point<T>>& a) {
 	int m = id.size() - 1;
 	if (m <= 2) {
 		return dis(a[0], a.back());
@@ -13,7 +13,7 @@ double RotatingCalipers(std::vector<int>& id, std::vector<Point<T>>& a) {
 		while (cross(p1, p2, a[id[j]]) < cross(p1, p2, a[id[j + 1]])) {
 			j = (j + 1) % m;
 		}
-		ans = std::max({ans, dis(p1, a[id[j]]), dis(p2, a[id[j]])});
+		ans = max({ans, dis(p1, a[id[j]]), dis(p2, a[id[j]])});
 	}
 
 	return ans;

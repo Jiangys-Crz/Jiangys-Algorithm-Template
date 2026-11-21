@@ -11,7 +11,7 @@ struct SplayTree {
 		}
 	};
 	int root = 0, idx = 0;
-	std::vector<node> tr;
+	vector<node> tr;
 	SplayTree (int _n) {
 		tr.assign(_n + 1, {});
 	}

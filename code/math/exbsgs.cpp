@@ -3,7 +3,7 @@ ll exbsgs(ll a, ll b, ll p) {
     if (b == 1 || p == 1) return 0;
     ll d, k = 0, A = 1;
     while (true) {
-        d = std::gcd(a, p);
+        d = gcd(a, p);
         if (d == 1) break;
         if (b % d) {
             return -1;
@@ -16,9 +16,9 @@ ll exbsgs(ll a, ll b, ll p) {
             return k;
         }
     }
-    ll m = std::ceil(std::sqrt(p));
+    ll m = ceil(sqrt(p));
     ll t = b;
-    std::unordered_map<ll, ll> mp;
+    unordered_map<ll, ll> mp;
     mp[b] = 0;
     for (int j = 1; j < m; j++) {
         t = t * a % p;

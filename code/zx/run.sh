@@ -1,7 +1,7 @@
 #!/bin/sh
 work=$(mktemp -d "${TMPDIR:-/tmp}/xcpc-run.XXXXXXXX") || exit 2
 trap 'rm -rf "$work"' 0
-g++ -x c++ -std=c++23 -O2 -DLOCAL "$1" -o "$work/sol" || exit 2
+g++ -x c++ -std=c++23 -O2 -DLOCAL "$1.cpp" -o "$work/sol" || exit 2
 "$work/sol" < "$2.in" > "$work/actual" || exit 2
 
 echo '=== Expected output ==='

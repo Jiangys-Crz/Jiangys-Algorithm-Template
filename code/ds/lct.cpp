@@ -4,8 +4,8 @@ struct LCT {
 		int rev;
 		int v, sum;
 	};
-	std::vector<Node> tr;
-	std::vector<int> stk;
+	vector<Node> tr;
+	vector<int> stk;
 	int n;
 
 	LCT(int _n) : n(_n + 1) {
@@ -22,7 +22,7 @@ struct LCT {
 	}
 
 	void pushrev(int u) {
-		std::swap(tr[u].s[0], tr[u].s[1]);
+		swap(tr[u].s[0], tr[u].s[1]);
 		tr[u].rev ^= 1;
 	}
 

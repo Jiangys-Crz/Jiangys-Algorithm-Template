@@ -1,9 +1,9 @@
 template<class T>
 struct Flow {
 	int n;
-	std::vector<std::pair<int, T>> e;
-	std::vector<std::vector<int>> g;
-	std::vector<int> cur, h;
+	vector<pair<int, T>> e;
+	vector<vector<int>> g;
+	vector<int> cur, h;
 
 	Flow(int _) {
 		init(_);
@@ -16,7 +16,7 @@ struct Flow {
 
 	bool bfs(int s, int t) {
 		h.assign(n, -1);
-		std::queue<int> q;
+		queue<int> q;
 		h[s] = 0;
 		q.push(s);
 		while (q.size()) {
@@ -45,7 +45,7 @@ struct Flow {
 			const int j = g[u][i];
 			auto [v, c] = e[j];
 			if (h[v] == h[u] + 1 && c > 0) {
-				auto a = dfs(v, t, std::min(r, c));
+				auto a = dfs(v, t, min(r, c));
 				e[j].second -= a;
 				e[j ^ 1].second += a;
 				r -= a;
@@ -68,7 +68,7 @@ struct Flow {
 		T ans = 0;
 		while (bfs(s, t)) {
 			cur.assign(n, 0);
-			ans += dfs(s, t, std::numeric_limits<T>::max());
+			ans += dfs(s, t, numeric_limits<T>::max());
 		}
 		return ans;
 	}

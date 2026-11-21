@@ -1,13 +1,13 @@
 constexpr int N = 3e6 + 10;
 
 struct Trie {
-    std::map<char, int> mp;
+    map<char, int> mp;
     int idx;
-    std::vector<std::vector<int>> ch;
-    std::vector<int> cnt;
+    vector<vector<int>> ch;
+    vector<int> cnt;
 
     Trie(int n) {
-    	ch.resize(n, std::vector<int>(63));
+        ch.resize(n, vector<int>(63));
     	cnt.resize(n);
     	idx = 0;
     	ll id = 0;
@@ -16,7 +16,7 @@ struct Trie {
         for (char c = '0'; c <= '9'; c++) mp[c] = ++id;
     }
 
-    void insert(std::string &s) {
+    void insert(string &s) {
         int u = 0;
         for (int i = 0; i < s.size(); i++) {
             int v = mp[s[i]];
@@ -25,7 +25,7 @@ struct Trie {
         }
         cnt[u]++;
     }
-    void del(std::string &s) {
+    void del(string &s) {
         int u = 0 ;
         for(int i = 0; i < s.size(); i++) {
             int v = mp[s[i]];
@@ -33,7 +33,7 @@ struct Trie {
         }
         cnt[u]--;
     }
-    ll query(std::string &s) {
+    ll query(string &s) {
         int u = 0;
         for (int i = 0; i < s.size(); i++) {
             int v = mp[s[i]];

@@ -1,6 +1,6 @@
-auto KMP = [&](std::string s, std::string t) -> void {
+auto KMP = [&](string s, string t) -> void {
     int n = s.size(), m = t.size();
-    std::vector<int> nxt(m + 1);
+    vector<int> nxt(m + 1);
     s = '-' + s;
     t = '-' + t;
     for (int i = 2, j = 0; i <= m; i++) {

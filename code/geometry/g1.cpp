@@ -47,10 +47,10 @@ struct Point {
     friend bool operator==(Point a, Point b) {
         return a.x == b.x && a.y == b.y;
     }
-    friend std::istream &operator>>(std::istream &is, Point &p) {
+    friend istream &operator>>(istream &is, Point &p) {
         return is >> p.x >> p.y;
     }
-    friend std::ostream &operator<<(std::ostream &os, Point p) {
+    friend ostream &operator<<(ostream &os, Point p) {
         return os << "(" << p.x << ", " << p.y << ")";
     }
 };
@@ -88,7 +88,7 @@ T cross(Point<T> a, Point<T> b, Point<T> c) {
 
 template<class T>
 double dis(Point<T> a, Point<T> b) {
-	return std::sqrt(double((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)));
+	return sqrt(double((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)));
 }
 
 template<class T>
@@ -98,11 +98,11 @@ T square(Point<T> p) {
 
 template<class T>
 double length(Point<T> p) {
-    return std::sqrt(double(square(p)));
+    return sqrt(double(square(p)));
 }
 
 long double length(Point<long double> p) {
-    return std::sqrt(square(p));
+    return sqrt(square(p));
 }
 
 // 求ac在ab上的投影 ab * ac / |ab|
@@ -168,13 +168,13 @@ Line<T> getVerticalLine(Point<T> a, Point<T> b) {
 // 判断点是否在线段上
 template<class T>
 bool pointOnSegment(Point<T> p, Line<T> l) {
-    return cross(p - l.a, l.b - l.a) == 0 && std::min(l.a.x, l.b.x) <= p.x && p.x <= std::max(l.a.x, l.b.x)
-    && std::min(l.a.y, l.b.y) <= p.y && p.y <= std::max(l.a.y, l.b.y);
+    return cross(p - l.a, l.b - l.a) == 0 && min(l.a.x, l.b.x) <= p.x && p.x <= max(l.a.x, l.b.x)
+    && min(l.a.y, l.b.y) <= p.y && p.y <= max(l.a.y, l.b.y);
 }
 
 // 判断点是否在多边形内
 template<class T>
-bool pointInPolygon(Point<T> a, std::vector<Point<T>> p) {
+bool pointInPolygon(Point<T> a, vector<Point<T>> p) {
     int n = p.size();
     for (int i = 0; i < n; i++) {
         if (pointOnSegment(a, Line(p[i], p[(i + 1) % n]))) {
@@ -202,35 +202,35 @@ bool pointInPolygon(Point<T> a, std::vector<Point<T>> p) {
 // 2 : overlap
 // 3 : intersect at endpoint
 template<class T>
-std::tuple<int, Point<T>, Point<T>> segmentIntersection(Line<T> l1, Line<T> l2) {
-    if (std::max(l1.a.x, l1.b.x) < std::min(l2.a.x, l2.b.x)) {
+tuple<int, Point<T>, Point<T>> segmentIntersection(Line<T> l1, Line<T> l2) {
+    if (max(l1.a.x, l1.b.x) < min(l2.a.x, l2.b.x)) {
         return {0, Point<T>(), Point<T>()};
     }
-    if (std::min(l1.a.x, l1.b.x) > std::max(l2.a.x, l2.b.x)) {
+    if (min(l1.a.x, l1.b.x) > max(l2.a.x, l2.b.x)) {
         return {0, Point<T>(), Point<T>()};
     }
-    if (std::max(l1.a.y, l1.b.y) < std::min(l2.a.y, l2.b.y)) {
+    if (max(l1.a.y, l1.b.y) < min(l2.a.y, l2.b.y)) {
         return {0, Point<T>(), Point<T>()};
     }
-    if (std::min(l1.a.y, l1.b.y) > std::max(l2.a.y, l2.b.y)) {
+    if (min(l1.a.y, l1.b.y) > max(l2.a.y, l2.b.y)) {
         return {0, Point<T>(), Point<T>()};
     }
     if (cross(l1.b - l1.a, l2.b - l2.a) == 0) {
         if (cross(l1.b - l1.a, l2.a - l1.a) != 0) {
             return {0, Point<T>(), Point<T>()};
         } else {
-            auto maxx1 = std::max(l1.a.x, l1.b.x);
-            auto minx1 = std::min(l1.a.x, l1.b.x);
-            auto maxy1 = std::max(l1.a.y, l1.b.y);
-            auto miny1 = std::min(l1.a.y, l1.b.y);
-            auto maxx2 = std::max(l2.a.x, l2.b.x);
-            auto minx2 = std::min(l2.a.x, l2.b.x);
-            auto maxy2 = std::max(l2.a.y, l2.b.y);
-            auto miny2 = std::min(l2.a.y, l2.b.y);
-            Point<T> p1(std::max(minx1, minx2), std::max(miny1, miny2));
-            Point<T> p2(std::min(maxx1, maxx2), std::min(maxy1, maxy2));
+            auto maxx1 = max(l1.a.x, l1.b.x);
+            auto minx1 = min(l1.a.x, l1.b.x);
+            auto maxy1 = max(l1.a.y, l1.b.y);
+            auto miny1 = min(l1.a.y, l1.b.y);
+            auto maxx2 = max(l2.a.x, l2.b.x);
+            auto minx2 = min(l2.a.x, l2.b.x);
+            auto maxy2 = max(l2.a.y, l2.b.y);
+            auto miny2 = min(l2.a.y, l2.b.y);
+            Point<T> p1(max(minx1, minx2), max(miny1, miny2));
+            Point<T> p2(min(maxx1, maxx2), min(maxy1, maxy2));
             if (!pointOnSegment(p1, l1)) {
-                std::swap(p1.y, p2.y);
+                swap(p1.y, p2.y);
             }
             if (p1 == p2) {
                 return {3, p1, p2};
@@ -257,7 +257,7 @@ std::tuple<int, Point<T>, Point<T>> segmentIntersection(Line<T> l1, Line<T> l2) 
 }
 
 template<class T>
-bool segmentInPolygon(Line<T> l, std::vector<Point<T>> p) {
+bool segmentInPolygon(Line<T> l, vector<Point<T>> p) {
     int n = p.size();
     if (!pointInPolygon(l.a, p)) {
         return false;

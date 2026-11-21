@@ -1,4 +1,4 @@
-std::vector<ll> inv;
+vector<ll> inv;
 
 void mod_inverse(ll n, ll p) {
     inv.resize(n + 1);

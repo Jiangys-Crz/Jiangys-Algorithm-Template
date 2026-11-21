@@ -1,7 +1,7 @@
 struct Tree {
 	int n;
-	std::vector<std::vector<std::pair<int, int>>> e;
-	std::vector<int> dep, parent, maxdep, d1, d2, s1, s2, up;
+	vector<vector<pair<int, int>>> e;
+	vector<int> dep, parent, maxdep, d1, d2, s1, s2, up;
 	Tree(int n) {
 		this->n = n;
 		e.resize(n + 1);
@@ -25,7 +25,7 @@ struct Tree {
 			dep[v] = dep[u] + 1;
 			parent[v] = u;
 			dfs(v, u);
-			maxdep[u] = std::max(maxdep[u], maxdep[v]);
+			maxdep[u] = max(maxdep[u], maxdep[v]);
 		}
 	}
 	void dfs1(int u, int fa) {
@@ -45,9 +45,9 @@ struct Tree {
 		for (auto [w, v] : e[u]) {
 			if (v == fa) continue;
 			if (s1[u] == v) {
-				up[v] = std::max(up[u], d2[u]) + w;
+				up[v] = max(up[u], d2[u]) + w;
 			} else {
-				up[v] = std::max(up[u], d1[u]) + w;
+				up[v] = max(up[u], d1[u]) + w;
 			}
 			dfs2(v, u);
 		}
@@ -56,16 +56,16 @@ struct Tree {
 	void getCenter() {
 		center = 1; //中心
 		for (int i = 1; i <= n; i++) {
-			if (std::max(d1[i], up[i]) < std::max(d1[center], up[center])) {
+			if (max(d1[i], up[i]) < max(d1[center], up[center])) {
 				center = i;
 			}
 		}
-		radius = std::max(d1[center], up[center]); //距离最远点的距离的最小值
+		radius = max(d1[center], up[center]); //距离最远点的距离的最小值
 		diam = d1[center] + up[center] + 1; //直径
 	}
 	int rem; //删除重心后剩余连通块体积的最小值
 	int cog; //重心
-	std::vector<bool> vis;
+	vector<bool> vis;
 	void getCog() {
 		vis.resize(n);
 		rem = INT_MAX;
@@ -78,10 +78,10 @@ struct Tree {
 		for (auto [w, v] : e[u]) {
 			if (vis[v]) continue;
 			int t = dfsCog(v);
-			res = std::max(res, t);
+			res = max(res, t);
 			s += t;
 		}
-		res = std::max(res, n - s);
+		res = max(res, n - s);
 		if (res < rem) {
 			rem = res;
 			cog = u;

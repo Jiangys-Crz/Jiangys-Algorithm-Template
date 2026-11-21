@@ -6,24 +6,24 @@ struct FHQTreap {
         int l, r;       // 左右孩子索引
         int val;        // 节点数值
         int sz;         // 子树大小
-        unsigned int key; // 随机权值
+        uint key; // 随机权值
 		// 其他信息，如懒标记等
 
 		ll sum;
 		ll lazy;
     };
 
-    std::vector<Node> tr;
+    vector<Node> tr;
     int root;
     int idx; // 内存池计数器
-    std::mt19937 rnd; // 随机数生成器
+    mt19937 rnd; // 随机数生成器
 
     // 初始化：预估最大节点数 N
     FHQTreap(int N) {
         tr.resize(N + 1);
         root = 0;
         idx = 0;
-        rnd.seed(std::chrono::steady_clock::now().time_since_epoch().count());
+        rnd.seed(chrono::steady_clock::now().time_since_epoch().count());
 		// 初始化其他信息
     }
 

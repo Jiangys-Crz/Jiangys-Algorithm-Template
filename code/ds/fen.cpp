@@ -1,7 +1,7 @@
 template <class T>
 struct Fenwick {
     const int N;
-    std::vector<T> f;
+    vector<T> f;
     Fenwick(int _) : N(_), f(_ + 10) {}
 
     void add(int x, const T v) {

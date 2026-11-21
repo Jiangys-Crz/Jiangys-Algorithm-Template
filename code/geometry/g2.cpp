@@ -16,14 +16,14 @@ double getSector(Point<T> a, Point<T> b) {
 
 // 圆心到直线的距离和直线与圆的两个交点
 template<class T>
-std::tuple<T, Point<T>, Point<T>> getCircleLineIntersection(Point<T> a, Point<T> b) {
+tuple<T, Point<T>, Point<T>> getCircleLineIntersection(Point<T> a, Point<T> b) {
 	auto e = lineIntersection(a, b - a, r, rotate(b - a, PI / 2));
 	auto mind = dis(r, e);
 	if (!pointOnSegment(e, a, b)) {
-		mind = std::min(dis(r, a), dis(r, b));
+		mind = min(dis(r, a), dis(r, b));
 	}
 	if (dcmp(R, mind) <= 0) return {mind, {}, {}};
-	auto len = std::sqrt(R * R - dis(r, e) * dis(r, e));
+	auto len = sqrt(R * R - dis(r, e) * dis(r, e));
 	auto pa = e + getUnitVector(a - b) * len;
 	auto pb = e + getUnitVector(b - a) * len;
 	return {mind, pa, pb};
@@ -44,7 +44,7 @@ double getCircleTriangleArea(Point<T> a, Point<T> b) {
 
 // 返回多边形与圆的面积交
 template<class T>
-double work(std::vector<Point<T>>& q) {
+double work(vector<Point<T>>& q) {
 	double ans = 0;
 	int n = q.size();
 	for (int i = 0; i < n; i++) {

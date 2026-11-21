@@ -1,5 +1,5 @@
 template<class T>
-constexpr T power(T a, u64 b, T res = 1) {
+constexpr T power(T a, ull b, T res = 1) {
     for (; b != 0; b /= 2, a *= a) {
         if (b & 1) {
             res *= a;
@@ -8,14 +8,14 @@ constexpr T power(T a, u64 b, T res = 1) {
     return res;
 }
  
-template<u32 P>
-constexpr u32 mulMod(u32 a, u32 b) {
-    return u64(a) * b % P;
+template<uint P>
+constexpr uint mulMod(uint a, uint b) {
+    return ull(a) * b % P;
 }
  
-template<u64 P>
-constexpr u64 mulMod(u64 a, u64 b) {
-    u64 res = a * b - u64(1.L * a * b / P - 0.5L) * P;
+template<ull P>
+constexpr ull mulMod(ull a, ull b) {
+    ull res = a * b - ull(1.L * a * b / P - 0.5L) * P;
     res %= P;
     return res;
 }
@@ -28,7 +28,7 @@ constexpr ll safeMod(ll x, ll m) {
     return x;
 }
  
-constexpr std::pair<ll, ll> invGcd(ll a, ll b) {
+constexpr pair<ll, ll> invGcd(ll a, ll b) {
     a = safeMod(a, b);
     if (a == 0) {
         return {b, 0};
@@ -42,8 +42,8 @@ constexpr std::pair<ll, ll> invGcd(ll a, ll b) {
         s -= t * u;
         m0 -= m1 * u;
         
-        std::swap(s, t);
-        std::swap(m0, m1);
+        swap(s, t);
+        swap(m0, m1);
     }
     
     if (m0 < 0) {
@@ -53,15 +53,15 @@ constexpr std::pair<ll, ll> invGcd(ll a, ll b) {
     return {s, m0};
 }
  
-template<std::unsigned_integral U, U P>
+template<unsigned_integral U, U P>
 struct ModIntBase {
 public:
     constexpr ModIntBase() : x(0) {}
-    template<std::unsigned_integral T>
+    template<unsigned_integral T>
     constexpr ModIntBase(T x_) : x(x_ % mod()) {}
-    template<std::signed_integral T>
+    template<signed_integral T>
     constexpr ModIntBase(T x_) {
-        using S = std::make_signed_t<U>;
+        using S = make_signed_t<U>;
         S v = x_ % S(mod());
         if (v < 0) {
             v += mod();
@@ -126,20 +126,20 @@ public:
         return lhs;
     }
     
-    friend constexpr std::istream &operator>>(std::istream &is, ModIntBase &a) {
+    friend constexpr istream &operator>>(istream &is, ModIntBase &a) {
         ll i;
         is >> i;
         a = i;
         return is;
     }
-    friend constexpr std::ostream &operator<<(std::ostream &os, const ModIntBase &a) {
+    friend constexpr ostream &operator<<(ostream &os, const ModIntBase &a) {
         return os << a.val();
     }
     
     friend constexpr bool operator==(const ModIntBase &lhs, const ModIntBase &rhs) {
         return lhs.val() == rhs.val();
     }
-    friend constexpr std::strong_ordering operator<=>(const ModIntBase &lhs, const ModIntBase &rhs) {
+    friend constexpr strong_ordering operator<=>(const ModIntBase &lhs, const ModIntBase &rhs) {
         return lhs.val() <=> rhs.val();
     }
     
@@ -147,26 +147,26 @@ private:
     U x;
 };
  
-template<u32 P>
-using ModInt = ModIntBase<u32, P>;
-template<u64 P>
-using ModInt64 = ModIntBase<u64, P>;
+template<uint P>
+using ModInt = ModIntBase<uint, P>;
+template<ull P>
+using ModInt64 = ModIntBase<ull, P>;
  
 struct Barrett {
 public:
-    Barrett(u32 m_) : m(m_), im((u64)(-1) / m_ + 1) {}
+    Barrett(uint m_) : m(m_), im((ull)(-1) / m_ + 1) {}
  
-    constexpr u32 mod() const {
+    constexpr uint mod() const {
         return m;
     }
  
-    constexpr u32 mul(u32 a, u32 b) const {
-        u64 z = a;
+    constexpr uint mul(uint a, uint b) const {
+        ull z = a;
         z *= b;
         
-        u64 x = u64((u128(z) * im) >> 64);
+        ull x = ull((ulll(z) * im) >> 64);
         
-        u32 v = u32(z - x * m);
+        uint v = uint(z - x * m);
         if (m <= v) {
             v += m;
         }
@@ -174,17 +174,17 @@ public:
     }
  
 private:
-    u32 m;
-    u64 im;
+    uint m;
+    ull im;
 };
  
-template<u32 Id>
+template<uint Id>
 struct DynModInt {
 public:
     constexpr DynModInt() : x(0) {}
-    template<std::unsigned_integral T>
+    template<unsigned_integral T>
     constexpr DynModInt(T x_) : x(x_ % mod()) {}
-    template<std::signed_integral T>
+    template<signed_integral T>
     constexpr DynModInt(T x_) {
         int v = x_ % int(mod());
         if (v < 0) {
@@ -193,15 +193,15 @@ public:
         x = v;
     }
     
-    constexpr static void setMod(u32 m) {
+    constexpr static void setMod(uint m) {
         bt = m;
     }
     
-    static u32 mod() {
+    static uint mod() {
         return bt.mod();
     }
     
-    constexpr u32 val() const {
+    constexpr uint val() const {
         return x;
     }
     
@@ -256,29 +256,29 @@ public:
         return lhs;
     }
     
-    friend constexpr std::istream &operator>>(std::istream &is, DynModInt &a) {
+    friend constexpr istream &operator>>(istream &is, DynModInt &a) {
         ll i;
         is >> i;
         a = i;
         return is;
     }
-    friend constexpr std::ostream &operator<<(std::ostream &os, const DynModInt &a) {
+    friend constexpr ostream &operator<<(ostream &os, const DynModInt &a) {
         return os << a.val();
     }
     
     friend constexpr bool operator==(const DynModInt &lhs, const DynModInt &rhs) {
         return lhs.val() == rhs.val();
     }
-    friend constexpr std::strong_ordering operator<=>(const DynModInt &lhs, const DynModInt &rhs) {
+    friend constexpr strong_ordering operator<=>(const DynModInt &lhs, const DynModInt &rhs) {
         return lhs.val() <=> rhs.val();
     }
     
 private:
-    u32 x;
+    uint x;
     static Barrett bt;
 };
  
-template<u32 Id>
+template<uint Id>
 Barrett DynModInt<Id>::bt = 998244353;
  
 constexpr int mod1 = 1000000007, mod2 = 998244353;

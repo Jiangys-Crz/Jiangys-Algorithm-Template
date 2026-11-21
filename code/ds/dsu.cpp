@@ -1,5 +1,5 @@
 struct DSU {
-    std::vector<int> f, siz;
+    vector<int> f, siz;
     
     DSU() {}
     DSU(int n) {
@@ -8,7 +8,7 @@ struct DSU {
     
     void init(int n) {
         f.resize(n);
-        std::iota(f.begin(), f.end(), 0);
+        iota(f.begin(), f.end(), 0);
         siz.assign(n, 1);
     }
     

@@ -9,7 +9,7 @@
  */
 
 struct SA {
-    std::vector<double> xs, ys;
+    vector<double> xs, ys;
     double best_x, best_val;
 
 	SA(){}
@@ -23,7 +23,7 @@ struct SA {
         double res = 0;
         for (int i = 0; i < (int)xs.size(); i++) {
             double dx = t - xs[i];
-            res = std::max(res, dx * dx + ys[i] * ys[i]);
+            res = max(res, dx * dx + ys[i] * ys[i]);
         }
         return sqrt(res);
     }

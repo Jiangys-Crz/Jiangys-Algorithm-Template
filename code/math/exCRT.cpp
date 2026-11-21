@@ -1,4 +1,4 @@
-ll EXCRT(int k, std::vector<ll>&r, std::vector<ll>&c) {
+ll EXCRT(int k, vector<ll>&r, vector<ll>&c) {
     ll c1, c2, r1, r2, p, q;
     c1 = c[1], r1 = r[1];
     for (int i = 2; i <= k; i++) {

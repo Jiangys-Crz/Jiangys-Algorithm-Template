@@ -6,11 +6,11 @@ constexpr int INF = 1e9;
 template<class Info, class Tag>
 struct SegmentTree {
 	int n;
-	std::vector<Info> tr;
-	std::vector<Tag> tag;
+	vector<Info> tr;
+	vector<Tag> tag;
 	SegmentTree(int _): n(_), tr(_ << 2), tag(_ << 2) {}
-	SegmentTree(std::vector<int> a): SegmentTree(int(a.size() - 1)) {
-		std::function<void(int, int, int)> build = [&](int u, int l, int r) -> void {
+	SegmentTree(vector<int> a): SegmentTree(int(a.size() - 1)) {
+		function<void(int, int, int)> build = [&](int u, int l, int r) -> void {
 			if (l == r) {
 				tr[u] = {l, r, a[l], a[l]};
 				return;
@@ -144,7 +144,7 @@ Info operator+(Info a, Info b){
     Info res;
     res.l = a.l;
     res.r = b.r;
-    res.max = std::max(a.max, b.max);
-    res.min = std::min(a.min, b.min);
+    res.max = max(a.max, b.max);
+    res.min = min(a.min, b.min);
     return res;
 }
