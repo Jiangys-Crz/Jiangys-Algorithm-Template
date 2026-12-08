@@ -1,6 +1,3 @@
-#ifndef XCPC_DS_FENWICK_HPP
-#define XCPC_DS_FENWICK_HPP
-
 template<class T>
 struct Fenwick {
     int n;
@@ -35,5 +32,3 @@ struct Fenwick {
         return x + 1;
     }
 };
-
-#endif

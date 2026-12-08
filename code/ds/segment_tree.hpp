@@ -1,6 +1,3 @@
-#ifndef XCPC_DS_SEGMENT_TREE_HPP
-#define XCPC_DS_SEGMENT_TREE_HPP
-
 template<class Info>
 struct SegmentTree {
     int base = 1;
@@ -34,5 +31,3 @@ private:
         tr[u] = tr[u * 2] + tr[u * 2 + 1];
     }
 };
-
-#endif

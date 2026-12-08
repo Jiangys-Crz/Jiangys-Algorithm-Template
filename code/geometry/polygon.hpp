@@ -1,6 +1,3 @@
-#ifndef XCPC_GEOMETRY_POINT_HPP
-#define XCPC_GEOMETRY_POINT_HPP
-
 using Real = long double;
 
 template<class T>
@@ -87,11 +84,6 @@ struct Line {
     Point<T> a, b;
 };
 
-#endif
-
-#ifndef XCPC_GEOMETRY_PRECISION_HPP
-#define XCPC_GEOMETRY_PRECISION_HPP
-
 inline constexpr Real eps = 1e-12L;
 
 template<class T>
@@ -107,11 +99,6 @@ inline int dcmp(Real a, Real b, Real absTol = eps, Real relTol = eps) {
     Real scale = max(abs(a), abs(b));
     return sign(a - b, max(absTol, relTol * scale));
 }
-
-#endif
-
-#ifndef XCPC_GEOMETRY_SEGMENT_HPP
-#define XCPC_GEOMETRY_SEGMENT_HPP
 
 template<class T>
 bool pointOnSegment(Point<T> p, Line<T> s) {
@@ -146,11 +133,6 @@ SegmentHit<T> segmentIntersection(Line<T> s, Line<T> t) {
     return {SegmentRelation::disjoint};
 }
 
-#endif
-
-#ifndef XCPC_GEOMETRY_POLYGON_HPP
-#define XCPC_GEOMETRY_POLYGON_HPP
-
 template<class T>
 T signedArea2(const vector<Point<T>>& p) {
     T ans{};
@@ -175,5 +157,3 @@ PointLocation pointInPolygon(Point<T> q, const vector<Point<T>>& p) {
     }
     return inside ? PointLocation::inside : PointLocation::outside;
 }
-
-#endif

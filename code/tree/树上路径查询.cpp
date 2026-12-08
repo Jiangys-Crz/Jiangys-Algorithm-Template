@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_DS_FENWICK_HPP
-#define XCPC_DS_FENWICK_HPP
-
 template<class T>
 struct Fenwick {
     int n;
@@ -37,11 +34,6 @@ struct Fenwick {
         return x + 1;
     }
 };
-
-#endif
-
-#ifndef XCPC_TREE_TREE_HPP
-#define XCPC_TREE_TREE_HPP
 
 struct Tree {
     int n, root = 0;
@@ -91,11 +83,6 @@ struct Tree {
         return l <= dfn[v] && dfn[v] <= r;
     }
 };
-
-#endif
-
-#ifndef XCPC_TREE_HLD_HPP
-#define XCPC_TREE_HLD_HPP
 
 struct HLD : Tree {
     vector<int> top, son;
@@ -147,8 +134,6 @@ struct HLD : Tree {
         if (l <= r) visit(l, r);
     }
 };
-
-#endif
 
 class RangeFenwick {
 public:

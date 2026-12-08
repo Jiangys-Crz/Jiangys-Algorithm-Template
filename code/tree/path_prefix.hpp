@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_TREE_TREE_HPP
-#define XCPC_TREE_TREE_HPP
-
 struct Tree {
     int n, root = 0;
     vector<vector<int>> adj;
@@ -52,11 +49,6 @@ struct Tree {
     }
 };
 
-#endif
-
-#ifndef XCPC_TREE_PATH_PREFIX_HPP
-#define XCPC_TREE_PATH_PREFIX_HPP
-
 struct TreePrefix {
     vector<int> fa;
     vector<ll> pre;
@@ -77,5 +69,3 @@ struct TreePrefix {
         return (pre[u] - pre[p]) + (pre[v] - pre[p]);
     }
 };
-
-#endif

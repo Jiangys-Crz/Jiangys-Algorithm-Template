@@ -1,9 +1,6 @@
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_DS_SPARSE_SEGMENT_TREE_HPP
-#define XCPC_DS_SPARSE_SEGMENT_TREE_HPP
-
 class SparseSumTree {
 public:
     SparseSumTree(ll lo, ll hi) : lo(lo), hi(hi) {}
@@ -95,5 +92,3 @@ private:
         return x;
     }
 };
-
-#endif

@@ -1,6 +1,3 @@
-#ifndef XCPC_GEOMETRY_POINT_HPP
-#define XCPC_GEOMETRY_POINT_HPP
-
 using Real = long double;
 
 template<class T>
@@ -87,11 +84,6 @@ struct Line {
     Point<T> a, b;
 };
 
-#endif
-
-#ifndef XCPC_GEOMETRY_POLAR_ORDER_HPP
-#define XCPC_GEOMETRY_POLAR_ORDER_HPP
-
 template<class T>
 struct PolarLess {
     bool operator()(Point<T> a, Point<T> b) const {
@@ -109,11 +101,6 @@ private:
         return p.y > T{} || (p.y == T{} && p.x > T{}) ? 0 : 1;
     }
 };
-
-#endif
-
-#ifndef XCPC_GEOMETRY_CONVEX_HULL_HPP
-#define XCPC_GEOMETRY_CONVEX_HULL_HPP
 
 namespace geometry_detail {
 template<class T>
@@ -159,5 +146,3 @@ vector<Point<T>> convexHullGraham(vector<Point<T>> p) {
     for (auto q : p) geometry_detail::hullPush(h, q);
     return h;
 }
-
-#endif

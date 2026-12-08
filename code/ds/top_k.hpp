@@ -4,9 +4,6 @@ using ll = long long;
 __extension__ using lll = __int128;
 #endif
 
-#ifndef XCPC_DS_TOP_K_HPP
-#define XCPC_DS_TOP_K_HPP
-
 template<class Better>
 class TopK {
 public:
@@ -44,5 +41,3 @@ private:
 
 using KLargest = TopK<greater<ll>>;
 using KSmallest = TopK<less<ll>>;
-
-#endif

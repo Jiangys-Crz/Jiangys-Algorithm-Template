@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_GRAPH_GRAPH_DSU_HPP
-#define XCPC_GRAPH_GRAPH_DSU_HPP
-
 struct GraphDSU {
     vector<int> fa, siz;
 
@@ -28,11 +25,6 @@ struct GraphDSU {
         return true;
     }
 };
-
-#endif
-
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
 
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
@@ -62,11 +54,6 @@ struct Graph {
     }
 };
 
-#endif
-
-#ifndef XCPC_GRAPH_TOPOSORT_HPP
-#define XCPC_GRAPH_TOPOSORT_HPP
-
 inline optional<vector<int>> topologicalSort(const Graph& g) {
     vector<int> deg(g.n + 1), order;
     for (auto [u, v, w] : g.edges) ++deg[v];
@@ -82,8 +69,6 @@ inline optional<vector<int>> topologicalSort(const Graph& g) {
     if (static_cast<int>(order.size()) != g.n) return nullopt;
     return order;
 }
-
-#endif
 
 bool hasCycle(const Graph& g) {
     if (g.directed) return !topologicalSort(g).has_value();

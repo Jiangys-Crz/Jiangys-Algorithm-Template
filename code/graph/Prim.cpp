@@ -4,9 +4,6 @@ using ll = long long;
 __extension__ using lll = __int128;
 #endif
 
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
-
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
 struct Graph {
@@ -35,17 +32,10 @@ struct Graph {
     }
 };
 
-#endif
-
-#ifndef XCPC_GRAPH_MST_RESULT_HPP
-#define XCPC_GRAPH_MST_RESULT_HPP
-
 struct MSTResult {
     ll weight = 0;
     vector<int> edges;
 };
-
-#endif
 
 optional<MSTResult> prim(const Graph& g, int s = 1) {
     if (!g.n) return nullopt;

@@ -1,6 +1,3 @@
-#ifndef XCPC_GRAPH_GRAPH_DSU_HPP
-#define XCPC_GRAPH_GRAPH_DSU_HPP
-
 struct GraphDSU {
     vector<int> fa, siz;
 
@@ -26,5 +23,3 @@ struct GraphDSU {
         return true;
     }
 };
-
-#endif

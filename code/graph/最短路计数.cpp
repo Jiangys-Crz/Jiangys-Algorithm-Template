@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
-
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
 struct Graph {
@@ -30,11 +27,6 @@ struct Graph {
         return id;
     }
 };
-
-#endif
-
-#ifndef XCPC_GRAPH_DIJKSTRA_HPP
-#define XCPC_GRAPH_DIJKSTRA_HPP
 
 inline vector<ll> dijkstra(const Graph& g,
                                  const vector<int>& sources) {
@@ -65,8 +57,6 @@ inline vector<ll> dijkstra(const Graph& g,
 inline vector<ll> dijkstra(const Graph& g, int s) {
     return dijkstra(g, vector<int>{s});
 }
-
-#endif
 
 vector<int> countShortestPaths(const Graph& g, int s, int mod = 1000000007) {
     assert(mod > 0);

@@ -1,6 +1,3 @@
-#ifndef XCPC_MATH_GAUSS_HPP
-#define XCPC_MATH_GAUSS_HPP
-
 enum class LinearStatus { unique, infinite, inconsistent };
 
 template<class Solution>
@@ -71,5 +68,3 @@ LinearResult<bitset<M>> xorGauss(vector<bitset<M + 1>> a) {
                       ? LinearStatus::unique : LinearStatus::infinite;
     return {status, row, x};
 }
-
-#endif

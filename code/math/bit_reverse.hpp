@@ -1,6 +1,3 @@
-#ifndef XCPC_MATH_BIT_REVERSE_HPP
-#define XCPC_MATH_BIT_REVERSE_HPP
-
 template<class T>
 void bitReverse(vector<T>& a) {
     auto n = a.size();
@@ -15,5 +12,3 @@ void bitReverse(vector<T>& a) {
         if (i < j) swap(a[i], a[j]);
     }
 }
-
-#endif

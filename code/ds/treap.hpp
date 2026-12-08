@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_DS_TREAP_HPP
-#define XCPC_DS_TREAP_HPP
-
 class Treap {
 public:
     void insert(ll val) {
@@ -108,5 +105,3 @@ private:
         return u;
     }
 };
-
-#endif

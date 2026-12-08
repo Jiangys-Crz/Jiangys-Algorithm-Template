@@ -1,6 +1,3 @@
-#ifndef XCPC_STRING_ROLLING_HASH_HPP
-#define XCPC_STRING_ROLLING_HASH_HPP
-
 template<uint32_t Mod = 1000000007, uint32_t Base = 911382323>
 class RollingHash {
     static_assert(256 < Base && Base < Mod);
@@ -36,11 +33,6 @@ private:
     }
 };
 
-#endif
-
-#ifndef XCPC_STRING_DOUBLE_HASH_HPP
-#define XCPC_STRING_DOUBLE_HASH_HPP
-
 struct DoubleHash {
     using Value = pair<uint32_t, uint32_t>;
     RollingHash<1000000007, 911382323> h1;
@@ -60,5 +52,3 @@ struct DoubleHash {
         return {h1.replaced(i, c), h2.replaced(i, c)};
     }
 };
-
-#endif

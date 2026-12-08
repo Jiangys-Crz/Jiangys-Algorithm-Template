@@ -1,6 +1,3 @@
-#ifndef XCPC_GEOMETRY_COVERED_LENGTH_HPP
-#define XCPC_GEOMETRY_COVERED_LENGTH_HPP
-
 template<class T>
 class CoveredLength {
 public:
@@ -41,11 +38,6 @@ private:
         pushup(u, l, r);
     }
 };
-
-#endif
-
-#ifndef XCPC_GEOMETRY_RECTANGLE_UNION_HPP
-#define XCPC_GEOMETRY_RECTANGLE_UNION_HPP
 
 template<class T>
 struct Rectangle {
@@ -94,5 +86,3 @@ T rectangleUnionArea(const vector<Rectangle<T>>& rect) {
     }
     return ans;
 }
-
-#endif

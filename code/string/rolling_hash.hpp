@@ -1,6 +1,3 @@
-#ifndef XCPC_STRING_ROLLING_HASH_HPP
-#define XCPC_STRING_ROLLING_HASH_HPP
-
 template<uint32_t Mod = 1000000007, uint32_t Base = 911382323>
 class RollingHash {
     static_assert(256 < Base && Base < Mod);
@@ -35,5 +32,3 @@ private:
         return static_cast<uint32_t>(c) + 1;
     }
 };
-
-#endif

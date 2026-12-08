@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_ZX_OPERATOR_OVERLOAD_HPP
-#define XCPC_ZX_OPERATOR_OVERLOAD_HPP
-
 struct Score {
     ll points = 0, penalty = 0;
 
@@ -33,5 +30,3 @@ struct Score {
         return out << score.points << ' ' << score.penalty;
     }
 };
-
-#endif

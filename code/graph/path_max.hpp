@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
-
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
 struct Graph {
@@ -30,11 +27,6 @@ struct Graph {
         return id;
     }
 };
-
-#endif
-
-#ifndef XCPC_GRAPH_PATH_MAX_HPP
-#define XCPC_GRAPH_PATH_MAX_HPP
 
 struct MaxTwo {
     optional<ll> first, second;
@@ -107,5 +99,3 @@ struct TreePathMax {
         return res;
     }
 };
-
-#endif

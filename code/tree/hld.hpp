@@ -1,6 +1,3 @@
-#ifndef XCPC_TREE_TREE_HPP
-#define XCPC_TREE_TREE_HPP
-
 struct Tree {
     int n, root = 0;
     vector<vector<int>> adj;
@@ -49,11 +46,6 @@ struct Tree {
         return l <= dfn[v] && dfn[v] <= r;
     }
 };
-
-#endif
-
-#ifndef XCPC_TREE_HLD_HPP
-#define XCPC_TREE_HLD_HPP
 
 struct HLD : Tree {
     vector<int> top, son;
@@ -105,5 +97,3 @@ struct HLD : Tree {
         if (l <= r) visit(l, r);
     }
 };
-
-#endif

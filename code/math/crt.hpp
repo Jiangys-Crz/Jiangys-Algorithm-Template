@@ -1,9 +1,6 @@
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_EUCLID_HPP
-#define XCPC_MATH_EUCLID_HPP
-
 constexpr ull gcd(ull a, ull b) {
     while (b) {
         ull r = a % b;
@@ -30,11 +27,6 @@ inline ll exgcd(ll a, ll b, ll& x, ll& y) {
     y -= a / b * x;
     return d;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MOD_ARITHMETIC_HPP
-#define XCPC_MATH_MOD_ARITHMETIC_HPP
 
 constexpr ll safeMod(ll x, ll m) {
     ll r = x % m;
@@ -75,11 +67,6 @@ inline optional<ll> invMod(ll a, ll m) {
     if (exgcd(safeMod(a, m), m, x, y) != 1) return nullopt;
     return safeMod(x, m);
 }
-
-#endif
-
-#ifndef XCPC_MATH_CRT_HPP
-#define XCPC_MATH_CRT_HPP
 
 struct Congruence {
     ll r, mod;
@@ -129,5 +116,3 @@ inline CRTResult exCRT(const vector<Congruence>& eqs) {
     }
     return {CRTStatus::ok, {a, m}};
 }
-
-#endif

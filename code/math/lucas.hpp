@@ -2,9 +2,6 @@ using uint = unsigned int;
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_POWER_HPP
-#define XCPC_MATH_POWER_HPP
-
 template<class T>
 constexpr T power(T a, ull b, T res = T{1}) {
     while (b) {
@@ -14,11 +11,6 @@ constexpr T power(T a, ull b, T res = T{1}) {
     }
     return res;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MODINT_HPP
-#define XCPC_MATH_MODINT_HPP
 
 template<uint P>
 struct MInt {
@@ -65,11 +57,6 @@ private:
     uint x = 0;
 };
 
-#endif
-
-#ifndef XCPC_MATH_COMB_HPP
-#define XCPC_MATH_COMB_HPP
-
 template<class Z>
 struct Comb {
     int n = 0;
@@ -104,11 +91,6 @@ struct Comb {
     }
 };
 
-#endif
-
-#ifndef XCPC_MATH_LUCAS_HPP
-#define XCPC_MATH_LUCAS_HPP
-
 template<class Z>
 Z lucas(ull n, ull k, const Comb<Z>& comb) {
     if (k > n) return 0;
@@ -123,5 +105,3 @@ Z lucas(ull n, ull k, const Comb<Z>& comb) {
     }
     return ans;
 }
-
-#endif

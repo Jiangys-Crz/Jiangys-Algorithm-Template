@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_STRING_ALPHABET_HPP
-#define XCPC_STRING_ALPHABET_HPP
-
 struct LowercaseAlphabet {
     static constexpr int size = 26;
 
@@ -22,11 +19,6 @@ struct AlnumAlphabet {
         return -1;
     }
 };
-
-#endif
-
-#ifndef XCPC_STRING_AC_AUTOMATON_HPP
-#define XCPC_STRING_AC_AUTOMATON_HPP
 
 template<class Alphabet = LowercaseAlphabet>
 class ACAutomaton {
@@ -98,5 +90,3 @@ private:
         return x;
     }
 };
-
-#endif

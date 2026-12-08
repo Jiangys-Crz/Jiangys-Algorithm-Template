@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_MATH_LINEAR_SIEVE_HPP
-#define XCPC_MATH_LINEAR_SIEVE_HPP
-
 struct LinearSieve {
     vector<int> primes, lp, phi, mu;
 
@@ -44,11 +41,6 @@ struct LinearSieve {
     }
 };
 
-#endif
-
-#ifndef XCPC_MATH_MOBIUS_HPP
-#define XCPC_MATH_MOBIUS_HPP
-
 struct MobiusPrefix {
     vector<int> pre;
 
@@ -71,5 +63,3 @@ struct MobiusPrefix {
         return res;
     }
 };
-
-#endif

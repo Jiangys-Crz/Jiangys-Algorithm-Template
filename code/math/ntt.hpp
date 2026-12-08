@@ -2,9 +2,6 @@ using uint = unsigned int;
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_BIT_REVERSE_HPP
-#define XCPC_MATH_BIT_REVERSE_HPP
-
 template<class T>
 void bitReverse(vector<T>& a) {
     auto n = a.size();
@@ -20,11 +17,6 @@ void bitReverse(vector<T>& a) {
     }
 }
 
-#endif
-
-#ifndef XCPC_MATH_POWER_HPP
-#define XCPC_MATH_POWER_HPP
-
 template<class T>
 constexpr T power(T a, ull b, T res = T{1}) {
     while (b) {
@@ -34,11 +26,6 @@ constexpr T power(T a, ull b, T res = T{1}) {
     }
     return res;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MODINT_HPP
-#define XCPC_MATH_MODINT_HPP
 
 template<uint P>
 struct MInt {
@@ -85,11 +72,6 @@ private:
     uint x = 0;
 };
 
-#endif
-
-#ifndef XCPC_MATH_NTT_HPP
-#define XCPC_MATH_NTT_HPP
-
 struct NTT {
     using Z = MInt<998244353>;
 
@@ -131,5 +113,3 @@ struct NTT {
         return a;
     }
 };
-
-#endif

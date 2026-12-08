@@ -1,6 +1,3 @@
-#ifndef XCPC_DS_SPARSE_TABLE_HPP
-#define XCPC_DS_SPARSE_TABLE_HPP
-
 template<class T, class Op>
 struct SparseTable {
     Op op;
@@ -29,5 +26,3 @@ struct SparseTable {
         return op(st[j][l], st[j][r - (1 << j) + 1]);
     }
 };
-
-#endif

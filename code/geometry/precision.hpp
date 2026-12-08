@@ -1,8 +1,5 @@
 using Real = long double;
 
-#ifndef XCPC_GEOMETRY_PRECISION_HPP
-#define XCPC_GEOMETRY_PRECISION_HPP
-
 inline constexpr Real eps = 1e-12L;
 
 template<class T>
@@ -18,5 +15,3 @@ inline int dcmp(Real a, Real b, Real absTol = eps, Real relTol = eps) {
     Real scale = max(abs(a), abs(b));
     return sign(a - b, max(absTol, relTol * scale));
 }
-
-#endif

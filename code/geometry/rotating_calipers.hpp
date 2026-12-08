@@ -1,6 +1,3 @@
-#ifndef XCPC_GEOMETRY_POINT_HPP
-#define XCPC_GEOMETRY_POINT_HPP
-
 using Real = long double;
 
 template<class T>
@@ -87,11 +84,6 @@ struct Line {
     Point<T> a, b;
 };
 
-#endif
-
-#ifndef XCPC_GEOMETRY_ROTATING_CALIPERS_HPP
-#define XCPC_GEOMETRY_ROTATING_CALIPERS_HPP
-
 template<class T>
 struct HullDiameter {
     Point<T> a, b;
@@ -123,5 +115,3 @@ optional<HullDiameter<T>> convexDiameter(const vector<Point<T>>& h) {
     }
     return ans;
 }
-
-#endif

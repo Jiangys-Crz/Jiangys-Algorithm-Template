@@ -2,9 +2,6 @@ using uint = unsigned int;
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_POWER_HPP
-#define XCPC_MATH_POWER_HPP
-
 template<class T>
 constexpr T power(T a, ull b, T res = T{1}) {
     while (b) {
@@ -14,11 +11,6 @@ constexpr T power(T a, ull b, T res = T{1}) {
     }
     return res;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MODINT_HPP
-#define XCPC_MATH_MODINT_HPP
 
 template<uint P>
 struct MInt {
@@ -64,5 +56,3 @@ struct MInt {
 private:
     uint x = 0;
 };
-
-#endif

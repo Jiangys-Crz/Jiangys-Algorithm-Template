@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_DS_FHQ_TREAP_HPP
-#define XCPC_DS_FHQ_TREAP_HPP
-
 class FHQTreap {
 public:
     void insert(ll val) {
@@ -116,5 +113,3 @@ private:
         return y;
     }
 };
-
-#endif

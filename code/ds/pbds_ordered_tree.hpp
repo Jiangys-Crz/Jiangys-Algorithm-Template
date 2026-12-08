@@ -4,9 +4,6 @@
 using ll = long long;
 using ull = unsigned long long;
 
-#ifndef XCPC_STL_PBDS_ORDERED_TREE_HPP
-#define XCPC_STL_PBDS_ORDERED_TREE_HPP
-
 template<class Key>
 using OrderedTree = __gnu_pbds::tree<
     Key, __gnu_pbds::null_type, less<Key>, __gnu_pbds::rb_tree_tag,
@@ -39,5 +36,3 @@ private:
     OrderedTree<pair<ll, ull>> tr;
     ull idx = 0;
 };
-
-#endif

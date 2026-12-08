@@ -1,8 +1,5 @@
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_POWER_HPP
-#define XCPC_MATH_POWER_HPP
-
 template<class T>
 constexpr T power(T a, ull b, T res = T{1}) {
     while (b) {
@@ -12,11 +9,6 @@ constexpr T power(T a, ull b, T res = T{1}) {
     }
     return res;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MATRIX_HPP
-#define XCPC_MATH_MATRIX_HPP
 
 template<class T>
 struct Matrix {
@@ -54,5 +46,3 @@ Matrix<T> matrixPower(Matrix<T> a, ull k) {
     auto id = Matrix<T>::getIdentity(a.n);
     return power(move(a), k, move(id));
 }
-
-#endif

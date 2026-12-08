@@ -4,9 +4,6 @@ using ll = long long;
 __extension__ using lll = __int128;
 #endif
 
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
-
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
 struct Graph {
@@ -35,11 +32,6 @@ struct Graph {
     }
 };
 
-#endif
-
-#ifndef XCPC_GRAPH_GRAPH_DSU_HPP
-#define XCPC_GRAPH_GRAPH_DSU_HPP
-
 struct GraphDSU {
     vector<int> fa, siz;
 
@@ -66,20 +58,10 @@ struct GraphDSU {
     }
 };
 
-#endif
-
-#ifndef XCPC_GRAPH_MST_RESULT_HPP
-#define XCPC_GRAPH_MST_RESULT_HPP
-
 struct MSTResult {
     ll weight = 0;
     vector<int> edges;
 };
-
-#endif
-
-#ifndef XCPC_GRAPH_KRUSKAL_HPP
-#define XCPC_GRAPH_KRUSKAL_HPP
 
 inline optional<MSTResult> kruskal(const Graph& g) {
     vector<int> ord(g.edges.size());
@@ -101,5 +83,3 @@ inline optional<MSTResult> kruskal(const Graph& g) {
     res.weight = static_cast<ll>(weight);
     return res;
 }
-
-#endif

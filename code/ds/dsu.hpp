@@ -1,6 +1,3 @@
-#ifndef XCPC_DS_DSU_HPP
-#define XCPC_DS_DSU_HPP
-
 struct DSU {
     vector<int> fa, siz, rk;
 
@@ -33,5 +30,3 @@ struct DSU {
         return siz[find(u)];
     }
 };
-
-#endif

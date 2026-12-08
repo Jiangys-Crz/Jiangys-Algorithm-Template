@@ -1,6 +1,3 @@
-#ifndef XCPC_GEOMETRY_POINT_HPP
-#define XCPC_GEOMETRY_POINT_HPP
-
 using Real = long double;
 
 template<class T>
@@ -87,11 +84,6 @@ struct Line {
     Point<T> a, b;
 };
 
-#endif
-
-#ifndef XCPC_GEOMETRY_CLOSEST_PAIR_HPP
-#define XCPC_GEOMETRY_CLOSEST_PAIR_HPP
-
 template<class T>
 struct ClosestPair {
     Point<T> a, b;
@@ -146,5 +138,3 @@ optional<ClosestPair<T>> closestPair(vector<Point<T>> a) {
     };
     return dfs(dfs, 0, n);
 }
-
-#endif

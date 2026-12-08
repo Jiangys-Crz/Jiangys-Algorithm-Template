@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_GRAPH_DINIC_HPP
-#define XCPC_GRAPH_DINIC_HPP
-
 template<class T = ll>
 struct Flow {
     struct Edge {
@@ -78,5 +75,3 @@ private:
         return 0;
     }
 };
-
-#endif

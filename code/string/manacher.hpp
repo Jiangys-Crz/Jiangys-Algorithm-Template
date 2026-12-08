@@ -1,6 +1,3 @@
-#ifndef XCPC_STRING_MANACHER_HPP
-#define XCPC_STRING_MANACHER_HPP
-
 struct Manacher {
     vector<int> odd, even;
 
@@ -47,5 +44,3 @@ struct Manacher {
         return {l, r};
     }
 };
-
-#endif

@@ -1,6 +1,3 @@
-#ifndef XCPC_MATH_LINEAR_SIEVE_HPP
-#define XCPC_MATH_LINEAR_SIEVE_HPP
-
 struct LinearSieve {
     vector<int> primes, lp, phi, mu;
 
@@ -41,5 +38,3 @@ struct LinearSieve {
         return res;
     }
 };
-
-#endif

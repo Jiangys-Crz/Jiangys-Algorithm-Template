@@ -1,6 +1,3 @@
-#ifndef XCPC_STRING_SUFFIX_ARRAY_HPP
-#define XCPC_STRING_SUFFIX_ARRAY_HPP
-
 struct SuffixArray {
     vector<int> sa, rk, height;
 
@@ -57,5 +54,3 @@ struct SuffixArray {
         }
     }
 };
-
-#endif

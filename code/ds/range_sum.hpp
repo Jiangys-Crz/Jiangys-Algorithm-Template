@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_DS_LAZY_SEGMENT_TREE_HPP
-#define XCPC_DS_LAZY_SEGMENT_TREE_HPP
-
 template<class Info, class Tag>
 struct LazySegmentTree {
     int n;
@@ -79,11 +76,6 @@ private:
     }
 };
 
-#endif
-
-#ifndef XCPC_DS_RANGE_SUM_HPP
-#define XCPC_DS_RANGE_SUM_HPP
-
 struct RangeTag {
     bool hasSet = false;
     ll set = 0, add = 0;
@@ -111,5 +103,3 @@ struct SumInfo {
         return {a.sum + b.sum};
     }
 };
-
-#endif

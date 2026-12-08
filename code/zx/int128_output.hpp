@@ -5,9 +5,6 @@ __extension__ using lll = __int128;
 __extension__ using ulll = unsigned __int128;
 #endif
 
-#ifndef XCPC_STL_INT128_IO_HPP
-#define XCPC_STL_INT128_IO_HPP
-
 #if defined(__SIZEOF_INT128__)
 inline string toString(lll x) {
     bool neg = x < 0;
@@ -43,15 +40,8 @@ inline optional<lll> parseInt128(string_view s) {
 }
 #endif
 
-#endif
-
-#ifndef XCPC_ZX_INT128_OUTPUT_HPP
-#define XCPC_ZX_INT128_OUTPUT_HPP
-
 #if defined(__SIZEOF_INT128__)
 inline ostream& operator<<(ostream& out, lll x) {
     return out << toString(x);
 }
-#endif
-
 #endif

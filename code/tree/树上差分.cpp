@@ -1,8 +1,5 @@
 using ll = long long;
 
-#ifndef XCPC_TREE_TREE_HPP
-#define XCPC_TREE_TREE_HPP
-
 struct Tree {
     int n, root = 0;
     vector<vector<int>> adj;
@@ -51,8 +48,6 @@ struct Tree {
         return l <= dfn[v] && dfn[v] <= r;
     }
 };
-
-#endif
 
 struct TreeDifference {
     const Tree& tr;

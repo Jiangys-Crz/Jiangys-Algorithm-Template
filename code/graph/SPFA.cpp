@@ -4,9 +4,6 @@ using ll = long long;
 __extension__ using lll = __int128;
 #endif
 
-#ifndef XCPC_GRAPH_GRAPH_HPP
-#define XCPC_GRAPH_GRAPH_HPP
-
 inline constexpr ll graphInf = numeric_limits<ll>::max() / 4;
 
 struct Graph {
@@ -34,11 +31,6 @@ struct Graph {
         return id;
     }
 };
-
-#endif
-
-#ifndef XCPC_GRAPH_BELLMAN_FORD_HPP
-#define XCPC_GRAPH_BELLMAN_FORD_HPP
 
 struct RelaxResult {
     vector<lll> dist;
@@ -68,8 +60,6 @@ inline RelaxResult bellmanFord(const Graph& g, int s) {
     }
     return {move(d), true};
 }
-
-#endif
 
 RelaxResult spfa(const Graph& g, int s) {
     vector<lll> d(g.n + 1, graph_detail::wideInf);

@@ -1,6 +1,3 @@
-#ifndef XCPC_TREE_TREE_HPP
-#define XCPC_TREE_TREE_HPP
-
 struct Tree {
     int n, root = 0;
     vector<vector<int>> adj;
@@ -50,11 +47,6 @@ struct Tree {
     }
 };
 
-#endif
-
-#ifndef XCPC_TREE_DIAMETER_HPP
-#define XCPC_TREE_DIAMETER_HPP
-
 struct Diameter {
     int u, v, len;
     vector<int> path;
@@ -84,8 +76,6 @@ inline Diameter treeDiameter(const Tree& tr) {
     int len = static_cast<int>(path.size()) - 1;
     return {u, v, len, move(path)};
 }
-
-#endif
 
 vector<int> treeCenters(const Tree& tr) {
     auto [u, v, len, path] = treeDiameter(tr);

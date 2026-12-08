@@ -1,6 +1,3 @@
-#ifndef XCPC_STRING_BINARY_TRIE_HPP
-#define XCPC_STRING_BINARY_TRIE_HPP
-
 template<int B = 64>
 class BinaryTrie {
     static_assert(1 <= B && B <= 64);
@@ -58,5 +55,3 @@ private:
 
     vector<Node> tr{Node{}};
 };
-
-#endif

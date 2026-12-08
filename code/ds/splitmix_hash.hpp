@@ -1,8 +1,5 @@
 using ull = unsigned long long;
 
-#ifndef XCPC_STL_SPLITMIX_HASH_HPP
-#define XCPC_STL_SPLITMIX_HASH_HPP
-
 struct SplitMix64Hash {
     static ull mix(ull x) {
         x += 0x9e3779b97f4a7c15ULL;
@@ -17,5 +14,3 @@ struct SplitMix64Hash {
         return static_cast<size_t>(mix(x + seed));
     }
 };
-
-#endif

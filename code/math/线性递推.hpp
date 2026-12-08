@@ -1,8 +1,5 @@
 using ull = unsigned long long;
 
-#ifndef XCPC_MATH_POWER_HPP
-#define XCPC_MATH_POWER_HPP
-
 template<class T>
 constexpr T power(T a, ull b, T res = T{1}) {
     while (b) {
@@ -12,11 +9,6 @@ constexpr T power(T a, ull b, T res = T{1}) {
     }
     return res;
 }
-
-#endif
-
-#ifndef XCPC_MATH_MATRIX_HPP
-#define XCPC_MATH_MATRIX_HPP
 
 template<class T>
 struct Matrix {
@@ -55,11 +47,6 @@ Matrix<T> matrixPower(Matrix<T> a, ull k) {
     return power(move(a), k, move(id));
 }
 
-#endif
-
-#ifndef XCPC_MATH_LINEAR_RECURRENCE_HPP
-#define XCPC_MATH_LINEAR_RECURRENCE_HPP
-
 template<class T>
 T linearRecurrence(const vector<T>& initial,
                    const vector<T>& coeff, ull k) {
@@ -74,5 +61,3 @@ T linearRecurrence(const vector<T>& initial,
     for (int i = 0; i < d; ++i) ans = ans + p[0][i] * initial[d - 1 - i];
     return ans;
 }
-
-#endif

@@ -1,8 +1,5 @@
 using ull = unsigned long long;
 
-#ifndef XCPC_GEOMETRY_POINT_HPP
-#define XCPC_GEOMETRY_POINT_HPP
-
 using Real = long double;
 
 template<class T>
@@ -89,11 +86,6 @@ struct Line {
     Point<T> a, b;
 };
 
-#endif
-
-#ifndef XCPC_GEOMETRY_PRECISION_HPP
-#define XCPC_GEOMETRY_PRECISION_HPP
-
 inline constexpr Real eps = 1e-12L;
 
 template<class T>
@@ -109,11 +101,6 @@ inline int dcmp(Real a, Real b, Real absTol = eps, Real relTol = eps) {
     Real scale = max(abs(a), abs(b));
     return sign(a - b, max(absTol, relTol * scale));
 }
-
-#endif
-
-#ifndef XCPC_GEOMETRY_LINE_HPP
-#define XCPC_GEOMETRY_LINE_HPP
 
 template<class T>
 optional<Real> pointLineDistance(Point<T> p, Line<T> l) {
@@ -146,11 +133,6 @@ inline LineHit lineIntersection(Line<Real> l, Line<Real> r,
     }
     return {LineRelation::point, l.a + u * (cross(w, v) / den)};
 }
-
-#endif
-
-#ifndef XCPC_GEOMETRY_CIRCLE_HPP
-#define XCPC_GEOMETRY_CIRCLE_HPP
 
 struct Circle {
     RealPoint o;
@@ -217,8 +199,6 @@ inline CircleHit circleIntersection(Circle a, Circle b,
     auto delta = rotate90(u) * h;
     return {CircleRelation::two, {mid - delta, mid + delta}};
 }
-
-#endif
 
 namespace geometry_detail {
 Circle diameterCircle(RealPoint a, RealPoint b) {
