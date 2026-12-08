@@ -5,9 +5,6 @@ __extension__ using lll = __int128;
 __extension__ using ulll = unsigned __int128;
 #endif
 
-#ifndef XCPC_STL_INT128_IO_HPP
-#define XCPC_STL_INT128_IO_HPP
-
 #if defined(__SIZEOF_INT128__)
 inline string toString(lll x) {
     bool neg = x < 0;
@@ -41,6 +38,4 @@ inline optional<lll> parseInt128(string_view s) {
     if (val == limit) return -static_cast<lll>(limit - 1) - 1;
     return neg ? -static_cast<lll>(val) : static_cast<lll>(val);
 }
-#endif
-
 #endif
